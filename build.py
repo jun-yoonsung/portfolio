@@ -29,7 +29,7 @@ def page(title, desc, body, root=""):
 
 def daily_list(items, detail=False):
     return '<ul class="daily">' + "".join(
-        f'<li><time datetime="{d["date"]}">{d["date"].replace("-", ".")}</time><div><a href="{e(d["url"])}">{e(d["name"])}</a>'
+        f'<li><time datetime="{d["date"]}">{d["date"].replace("-", ".")}</time><div><a href="{e(d["url"])}">{e(d["name"])}</a>{"" if d["status"].startswith("완료") else " <em>개발 중</em>"}'
         + (f'<p>{e(d["detail"])}</p>' if detail and d["detail"] else "") + f'</div><span>{"웹에서 열기" if d["web"] else "코드 보기"}</span></li>'
         for d in items) + "</ul>"
 
