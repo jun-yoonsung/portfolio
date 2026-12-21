@@ -42,7 +42,7 @@ for y in YEARS:
 skills = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in SKILLS)
 index = f"""<header class="hero"><div class="wrap"><div><h1>전윤성</h1>
 <p class="lead">야구 기록을 모으고 분석해서, 누구나 쓸 수 있는 웹으로 만듭니다.</p>
-<p class="bio">세명대학교 AI소프트웨어 전공 졸업 예정 · 신구대학교 IT소프트웨어 졸업<br>로이드케이 인턴 (2026)</p>
+<p class="bio">세명대학교 AI소프트웨어 전공 졸업 예정 · 신구대학교 IT소프트웨어 졸업<br>로이드케이 인턴 (2026년 7월 ~ 2026년 8월)</p>
 <p class="links"><a href="mailto:junyoon37@gmail.com">이메일</a><a href="https://github.com/jun-yoonsung">GitHub</a></p></div>{board}</div></header>
 <main class="wrap"><section><h2 class="h">대표 프로젝트</h2><div class="feats">{feat}</div></section>
 <section><div class="bar"><h2 class="h">연도별 프로젝트</h2><div class="filter" role="group" aria-label="분야 선택"><button aria-pressed="true" data-f="all">전체</button><button aria-pressed="false" data-f="data">데이터·AI</button><button aria-pressed="false" data-f="web">웹·앱</button></div></div>{years}</section>
