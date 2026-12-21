@@ -6,8 +6,8 @@ e = html.escape
 YEARS = sorted({p["year"] for p in P}, reverse=True)
 FEATURED = ["baseball-lab", "kbo-visualization", "housing-migration"]
 STUDY = {
-    2026: ["데이터 시각화 (Matplotlib, 분포·비교·관계·지리 시각화)", "빅데이터 분석 (Spark RDD, DataFrame, Spark SQL, MLlib, Structured Streaming)", "Java 객체지향 프로그래밍", "스포츠데이터분석 과정 (회귀, 군집, 운동 부하, 자세 추정)", "모바일·게임 프로그래밍"],
-    2025: ["딥러닝 (신경망, CNN, RNN, 생성 모델, 강화 학습)", "자연어처리 (텍스트 분류, 임베딩, 토픽 모델링, 트랜스포머, BERT, GPT)", "컴퓨터 비전 (OpenCV, 객체 탐지, 다중 객체 추적, 포즈 추정, 세그멘테이션)", "데이터베이스 (모델링, 정규화, SQL)", "HTML, CSS, JavaScript"],
+    2026: ["데이터 시각화 (Matplotlib, 분포·비교·관계·지리 시각화)", "빅데이터 분석 (Spark RDD, DataFrame, Spark SQL, MLlib, Structured Streaming)", ("Java 객체지향 프로그래밍 (과제 코드 보기)", "https://github.com/jun-yoonsung/portfolio/tree/main/code/java-2026"), "Python 기초", "스포츠데이터분석 과정 (회귀, 군집, 운동 부하, 자세 추정)", "모바일·게임 프로그래밍"],
+    2025: ["딥러닝 (신경망, CNN, RNN, 생성 모델, 강화 학습)", "자연어처리 (텍스트 분류, 임베딩, 토픽 모델링, 트랜스포머, BERT, GPT)", "컴퓨터 비전 (OpenCV, 객체 탐지, 다중 객체 추적, 포즈 추정, 세그멘테이션)", "데이터베이스 (모델링, 정규화, SQL)", "C 시스템 프로그래밍 (파일, 디렉터리, 입출력)", "운영체제, 컴퓨터 네트워크", "HTML, CSS, JavaScript"],
     2024: ["Java 문법과 객체지향 (13개 단원 실습)", "Spring Boot 입문", "서블릿과 MVC 패턴"],
     2023: ["Java 기초와 응용", "JavaScript 응용", "PHP와 데이터베이스"],
 }
@@ -37,7 +37,7 @@ feat = "".join(f"""<a class="feat" href="projects/{i}.html">{f'<img src="img/{by
 years = ""
 for y in YEARS:
     items = "".join(f"""<li data-cat="{p['cat']}"><a href="projects/{p['id']}.html"><h3>{e(p['title'])}</h3><p>{e(p['sum'])}</p></a><div class="meta"><span>{e(p['when'])}</span>{tech(p)}</div></li>""" for p in reversed([p for p in P if p["year"] == y]))
-    study = "".join(f"<li>{e(s)}</li>" for s in STUDY.get(y, []))
+    study = "".join(f"<li>{e(s)}</li>" if isinstance(s, str) else f'<li><a href="{s[1]}">{e(s[0])}</a></li>' for s in STUDY.get(y, []))
     years += f"""<section class="year" id="y{y}"><h2>{y}</h2><div><ul class="list">{items}</ul><details><summary>{y}년에 공부한 내용</summary><ul>{study}</ul></details></div></section>"""
 skills = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in SKILLS)
 index = f"""<header class="hero"><div class="wrap"><div><h1>전윤성</h1>

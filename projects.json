@@ -1,21 +1,658 @@
 [
-{"id":"exam-mall","year":2023,"cat":"web","title":"Exam Mall 쇼핑몰","when":"2023년 2학기 · 캡스톤디자인","tech":["PHP","MySQL","SCSS"],"sum":"상품 목록부터 장바구니, 결제, 후기, 관리자 화면까지 갖춘 쇼핑몰.","body":["신구대학교 캡스톤디자인 수업에서 만든 쇼핑몰입니다. 요구사항 정의서를 먼저 쓰고 화면과 DB를 설계했습니다.","상품 추천과 정렬, 상품 상세, 장바구니, 결제, 후기, 회원가입과 로그인, 관리자 화면으로 구성했습니다."]},
-{"id":"twitter-clone","year":2024,"cat":"web","title":"Twitter Reloaded","when":"2024년 2학기 · 개인","tech":["React","Vite","Firebase"],"sum":"글, 댓글, 답글, 프로필까지 혼자 만든 트위터 클론.","body":["가입과 로그인, 글 작성, 타임라인, 댓글과 답글, 프로필 화면을 혼자 구현했습니다. 인증과 데이터 저장에는 Firebase를 썼습니다.","GitHub 계정 로그인을 지원하고, 로그인하지 않은 사용자는 보호된 화면에 들어갈 수 없게 했습니다. 2025년 1학기 웹 프로그래밍 수업에서 이어서 다듬었습니다."]},
-{"id":"strike-detector","year":2025,"cat":"data","title":"AI 스트라이크 판정","when":"2025년 5월","tech":["Python","TensorFlow","CNN"],"sum":"타격 장면 이미지를 보고 스트라이크와 볼을 구분하는 CNN 분류기.","body":["AI Hub의 야구 주요 규칙 판정 영상 데이터를 사용했습니다. JSON 라벨을 CSV로 바꾸고, 이미지 3,000장을 뽑아 224×224 크기로 맞춘 뒤 CNN을 학습시켰습니다.","전처리, 학습, 평가, 예측, 시각화를 각각 스크립트로 나눴습니다."],"facts":[["약 87%","검증 정확도 (프로젝트 README 기준)"]]},
-{"id":"kbo-forecast","year":2025,"cat":"data","title":"KBO 타자 성적 예측","when":"2025년 6월 · 딥러닝 기말 개인 프로젝트","tech":["Python","scikit-learn","XGBoost","LightGBM"],"sum":"2018~2024년 타자 기록으로 다음 시즌 성적을 예측하고 모델 6개를 비교.","body":["처음에는 영상으로 스트라이크를 판정하는 시스템을 구상했지만, 데이터를 구하기 어려워 기록 기반 예측으로 방향을 바꿨습니다.","선형 회귀, 랜덤 포레스트, 그래디언트 부스팅, SVR, XGBoost, LightGBM을 같은 조건에서 비교했습니다. 가장 단순한 선형 회귀의 평균 오차가 가장 작았습니다."],"facts":[["6개","비교한 모델"],["20.25","선형 회귀 평균 RMSE (가장 낮음)"],["0.425","선형 회귀 평균 R²"]],"imgs":[["kbo-forecast-1","타격 지표 간 상관관계"],["kbo-forecast-2","그래디언트 부스팅의 변수 중요도"]],"nb":true},
-{"id":"study-sns","year":2025,"cat":"web","title":"My Study SNS","when":"2025년 2학기 · 캡스톤디자인 팀 프로젝트","tech":["Next.js","TypeScript","Tailwind CSS"],"sum":"질문, 토론, 스터디 노트를 나누는 학습용 SNS. UI/UX를 맡았습니다.","body":["과목별 게시판에 질문과 노트를 올리고, 정확성·명료성·깊이 세 기준으로 서로의 글을 평가하는 서비스입니다. 팀에서 UI/UX를 맡았습니다.","채택되거나 평가가 좋은 글은 지식카드로 모아 보여 줍니다. 데이터는 서버 없이 화면 안의 예시 데이터로 동작하는 프로토타입입니다."],"imgs":[["study-sns","홈 화면: 지식카드, 주제 필터, 최신 글 (예시 데이터)"]]},
-{"id":"transit-db","year":2025,"cat":"web","title":"대중교통 노선·일정 관리 DB","when":"2025년 12월 · 데이터베이스 기말과제","tech":["PostgreSQL","SQL"],"sum":"노선, 운행, 예매를 다루는 관계형 데이터베이스 설계.","body":["정류장, 노선, 차량, 운행, 승객, 승차권을 테이블로 나누고 제약 조건을 걸었습니다.","예매와 취소는 프로시저로, 이용객 수와 지연 시간 계산은 함수로, 운행 시간표와 노선 경로는 뷰로 만들었습니다."]},
-{"id":"rulebook-chatbot","year":2025,"cat":"data","title":"야구 룰북 RAG 챗봇","when":"2025년 12월 · 자연어처리 기말 프로젝트","tech":["Python","BM25","FAISS","OpenAI API"],"sum":"MLB 규정 PDF를 근거로 한국어 질문에 답하는 하이브리드 검색 챗봇.","body":["분량이 많고 표현이 어려운 야구 규정에서 필요한 규칙을 빨리 찾기 위해 만들었습니다. 키워드 검색(BM25)과 의미 검색(FAISS)을 함께 쓰고, 한국어 질문으로 영어 규정을 찾습니다.","PDF 인식과 검색 연결까지는 동작했지만, 질문의 표현이나 문서 구조에 따라 답을 찾지 못하는 경우가 있었습니다. 전처리와 검색 최적화가 왜 필요한지 배운 프로젝트입니다."],"nb":true},
-{"id":"batting-pose","year":2025,"cat":"data","title":"타격 폼 분석·자동 코칭","when":"2025년 12월 · 컴퓨터 비전 기말 프로젝트","tech":["Python","YOLOv8-pose","OpenCV"],"sum":"스마트폰 영상에서 관절을 추적해 타격 자세를 수치로 보여 주는 시스템.","body":["고가의 추적 장비가 없는 아마추어도 자기 폼을 객관적으로 볼 수 있게 하는 것이 목표였습니다. 타자 키포인트 데이터로 YOLOv8-pose를 학습시키고, 팔꿈치 각도와 레그 킥 높이로 스윙 단계를 나눴습니다.","이후 체크스윙 판별로 확장했습니다. MLB Statcast의 배트 속도로 라벨을 만들고, 영상 모델 VideoMAE를 맥북에서 학습시키는 과정까지 구성했습니다."],"nb":true},
-{"id":"mirro","year":2026,"cat":"data","title":"MIRRO AI 면접 코칭","when":"2026년 1학기 · 4인 팀 프로젝트","tech":["FastAPI","SQLite","MediaPipe","Whisper","Chart.js"],"sum":"면접 영상의 시선, 목소리, 답변 내용을 함께 분석해 피드백하는 웹 서비스.","body":["영상(시선, 표정, 자세), 음성(속도, 억양, 멈춤), 답변 내용(의미 유사도)을 각각 분석한 뒤 하나의 결과 화면으로 합칩니다.","나눠 작업한 분석 모듈의 코드를 병합하고, Apple M1 환경에서 생긴 mediapipe와 DeepFace의 버전 충돌을 해결했습니다. 팀 프로젝트라 코드는 공개하지 않습니다."]},
-{"id":"kbo-visualization","year":2026,"cat":"data","title":"KBO 타자 데이터 시각화","when":"2026년 6월 · 데이터 처리 및 시각화 기말 프로젝트","tech":["Python","pandas","seaborn","Plotly"],"sum":"7시즌 타자 기록 1,811행을 스카우팅 관점에서 분석.","body":["타율만으로 선수를 보는 한계를 넘기 위해 OPS, 순장타율, 볼넷 비율, 삼진 비율을 함께 봤습니다.","리그 흐름, 구단별 전력, 타자 유형을 14종 이상의 차트로 정리하고, 조건 검색으로 2024년 가성비 타자 20명을 추렸습니다."],"facts":[["1,811행","2018~2024 타자 기록"],["14종+","시각화"],["20명","조건에 맞는 2024년 타자"]],"imgs":[["kbo-visualization-1","OPS와 순장타율로 본 타자 유형"],["kbo-visualization-2","연도별 리그 타격 지표"],["kbo-visualization-3","구단별 연도별 평균 OPS"]],"nb":true},
-{"id":"housing-migration","year":2026,"cat":"data","title":"인구이동과 아파트 가격 분석","when":"2026년 6월 · 빅데이터분석 기말 프로젝트","tech":["Python","scikit-learn","Prophet","SARIMAX","SHAP"],"sum":"156개 시군구의 14년치 자료로 ‘사람이 몰리면 집값이 오른다’를 검증.","body":["한국부동산원의 아파트 매매가격과 KOSIS의 순이동인구를 시군구·월 단위로 합쳐 약 27,000행을 분석했습니다. 가설 검정, 분류, 군집, 시계열 예측, 인과 검정을 차례로 적용했습니다.","인구 유입 지역과 유출 지역의 가격 차이는 뚜렷했지만, 인구이동이 가격을 움직였다는 증거는 약했습니다. 같은 모델도 시간 순서를 지켜 검증하면 F1이 0.82에서 0.58로 떨어져, 검증 방법의 중요성을 확인했습니다."],"facts":[["약 27,000행","156개 시군구, 2012~2026"],["0.82 → 0.58","시간 순서를 지킨 검증의 F1 변화"],["9.88%","Prophet 예측 오차 (MAPE)"]],"imgs":[["housing-migration-1","강남구 가격 24개월 예측 비교"],["housing-migration-3","검증 방법에 따른 F1 차이"],["housing-migration-2","분류 모델 성능 비교"]],"nb":true},
-{"id":"work-tools","year":2026,"cat":"web","title":"업무 관리 대시보드","when":"2026년 8월","tech":["React","Vite","Tailwind CSS","Express","Chart.js"],"sum":"참여율 관리와 자산 관리, 두 가지 업무 도구의 공개용 데모.","body":["참여율 관리는 사람별·과제별 배정을 월 단위로 보여 주고, 합계가 100%를 넘거나 기준에 못 미치는 항목을 자동으로 찾아 줍니다. CSV로 한꺼번에 올리고 내려받을 수도 있습니다.","자산 관리는 지급 자산과 재고 장비를 등록하고 종류와 상태별로 집계합니다.","공개용으로 다시 구성해 서버 없이 동작합니다. 이름, 과제, 기관, 금액은 모두 가상이며, 바꾼 내용은 새로고침하면 처음으로 돌아갑니다."],"imgs":[["participation","참여율 관리 (가상 데이터)"],["asset","자산 관리 (가상 데이터)"]],"links":[["참여율 관리 데모","../demos/participation/index.html"],["자산 관리 데모","../demos/assets/index.html"]]},
-{"id":"sports-platform","year":2026,"cat":"data","title":"멀티 스포츠 데이터 플랫폼","when":"2026년 9월 · 진행 중","tech":["Python","PostgreSQL","Celery","Docker"],"sum":"여러 종목의 공개 기록을 매일 모으는 데이터 수집 플랫폼.","body":["새 종목은 수집 플러그인과 설정 파일만 더하면 동작하도록 설계했습니다.","종목에 묶이지 않는 데이터 모델과 DB 스키마, KBO 수집기까지 만들었습니다. 다른 종목 수집기와 화면은 아직 만들지 않았습니다."],"links":[["코드","https://github.com/jun-yoonsung/data_analystics"]]},
-{"id":"kbo-dashboard","year":2026,"cat":"data","title":"KBO 리그 종합 대시보드","when":"2026년 8~10월 · 개인","tech":["Python","Streamlit","SQLite","Plotly"],"sum":"1982년부터 지금까지의 KBO 기록을 직접 모아 만든 대시보드.","body":["공식 기록을 수집해 팀 순위, 선수 기록, 상대 전적을 보여 주고 매일 자동으로 갱신합니다.","WAR, wRC+, FIP 같은 세이버메트릭스는 공식 기본 기록으로 직접 계산했습니다. 산점도, 분포, 시대 보정 비교를 할 수 있는 분석실도 있습니다.","한동안 접속이 없으면 서버가 쉬기 때문에 첫 화면이 뜨는 데 시간이 걸릴 수 있습니다."],"links":[["사이트 열기","https://kbo-dashboard-sample.streamlit.app/"],["코드","https://github.com/jun-yoonsung/kbo-dashboard"]]},
-{"id":"rbi-regression","year":2026,"cat":"data","title":"타점 예측 모델 비교","when":"2026년 11월 · 스포츠데이터분석 과정","tech":["Python","scikit-learn","XGBoost","CatBoost"],"sum":"타점을 예측하는 회귀 모델 20여 개를 같은 조건에서 비교.","body":["안타 종류, 홈런, 볼넷, 삼진 등 8개 변수로 타점을 예측했습니다. 5겹 교차검증 안에서만 전처리를 학습시켜 데이터 누수를 막았습니다.","복잡한 모델도 단순한 선형 모델을 뚜렷이 넘지 못했습니다. 1루타와 홈런이 예측에 가장 크게 기여했습니다."],"facts":[["0.837","테스트 R² (LassoLars)"],["4.66타점","테스트 평균 오차"]],"imgs":[["rbi-regression-2","모델별 교차검증 결과"],["rbi-regression-1","예측값과 잔차 진단"]],"nb":true},
-{"id":"baseball-lab","year":2026,"cat":"data","title":"야구 분석 랩","when":"2026년 11월 · 스포츠데이터분석 과정 최종 결과물","tech":["React","Tailwind CSS","Firebase","GitHub Actions"],"sum":"보고 싶은 지표만 고르면 계산과 보고서까지 만들어 주는 야구 분석 사이트.","body":["야구 데이터는 많지만 직접 분석하기는 어렵다는 문제에서 출발했습니다. KBO 2026 정규시즌 720경기 기록으로 선수 순위, 비교, 역대 기록, 지표 설명을 제공합니다.","선수를 기록이 비슷한 유형끼리 자동으로 묶고, 결과는 PDF로 저장할 수 있습니다."],"facts":[["720경기","KBO 2026 정규시즌"]],"imgs":[["baseball-lab","첫 화면"],["baseball-lab-rank","선수 순위와 자동 유형 분류"]],"links":[["사이트 열기","https://jun-yoonsung.github.io/11-14-9th/baseball-lab/"],["코드","https://github.com/jun-yoonsung/11-14-9th"]]},
-{"id":"cook-interview","year":2026,"cat":"web","title":"조리실무사 면접 대비","when":"2026년 11월 · 개인","tech":["JavaScript","HTML/CSS","Claude API"],"sum":"예상 질문 121개로 답변을 연습하고 AI 첨삭을 받는 학습 사이트.","body":["질문을 골라 답변을 쓰고, 첨삭 결과를 스크랩해 다시 볼 수 있습니다. AI가 새 질문을 만들어 묻는 모의 면접 기능도 있습니다.","API 키와 작성 내용은 사용자의 브라우저에만 저장됩니다."],"facts":[["121문항","예상 질문"]],"imgs":[["cook","연습 화면"]],"links":[["사이트 열기","https://jun-yoonsung.github.io/cook-interview-prep/"],["코드","https://github.com/jun-yoonsung/cook-interview-prep"]]},
-{"id":"clinical-exam","year":2026,"cat":"web","title":"임상병리사 모의시험","when":"2026년 12월 · 개인","tech":["React","TypeScript","Vite"],"sum":"10개 과목 270여 문제를 무작위로 풀고 오답을 확인하는 웹앱.","body":["과목과 문항 수를 고르면 문제가 무작위로 나오고, 풀이가 끝나면 해설과 오답을 확인할 수 있습니다.","단위 테스트를 작성했고, 코드를 올리면 GitHub Actions로 자동 배포됩니다."],"facts":[["270여 개","직접 구성한 문제"]],"imgs":[["exam","과목과 문항 수 선택"]],"links":[["사이트 열기","https://jun-yoonsung.github.io/korea-exam-clinical-lab/"],["코드","https://github.com/jun-yoonsung/korea-exam-clinical-lab"]]},
-{"id":"daily-projects","year":2026,"cat":"web","title":"daily-projects","when":"2026년 11월부터 · 진행 중","tech":["Python","JavaScript","Node.js"],"sum":"AI 자동화로 매일 하나씩 쌓는 미니 프로젝트 모음.","body":["예약 작업으로 AI가 매일 작은 프로젝트를 만들거나 이어서 개발하고, 기록을 남기도록 구성했습니다. 요구사항, 인수 기준, 사용 흐름을 함께 문서로 남깁니다.","미니 Git, 정규식 엔진, 경로 탐색 시각화, 야구 득점 기대값 분석기 등이 있습니다."],"facts":[["24개","2026년 12월 21일 기준"]],"imgs":[["daily","프로젝트 갤러리"]],"links":[["갤러리 열기","https://jun-yoonsung.github.io/daily-projects/"],["코드","https://github.com/jun-yoonsung/daily-projects"]]}
+ {
+  "id": "exam-mall",
+  "year": 2023,
+  "cat": "web",
+  "title": "Exam Mall 쇼핑몰 실습",
+  "when": "2023년 2학기 · 캡스톤디자인 수업",
+  "tech": [
+   "PHP",
+   "MySQL",
+   "SCSS"
+  ],
+  "sum": "예제 쇼핑몰을 바탕으로 회원, 장바구니, 결제, 후기 기능을 단계별로 실습.",
+  "body": [
+   "신구대학교 캡스톤디자인 수업에서 예제 쇼핑몰 코드를 바탕으로 기능을 단계별로 붙여 본 실습입니다.",
+   "회원가입과 로그인, 상품 등록, 장바구니, 결제, 후기, 게시판을 PHP와 MySQL로 다뤘습니다."
+  ]
+ },
+ {
+  "id": "twitter-clone",
+  "year": 2024,
+  "cat": "web",
+  "title": "Twitter Reloaded",
+  "when": "2024년 2학기 · 개인",
+  "tech": [
+   "React",
+   "Vite",
+   "Firebase"
+  ],
+  "sum": "글, 댓글, 답글, 프로필까지 혼자 만든 트위터 클론.",
+  "body": [
+   "가입과 로그인, 글 작성, 타임라인, 댓글과 답글, 프로필 화면을 혼자 구현했습니다. 인증과 데이터 저장에는 Firebase를 썼습니다.",
+   "GitHub 계정 로그인을 지원하고, 로그인하지 않은 사용자는 보호된 화면에 들어갈 수 없게 했습니다. 2025년 1학기 웹 프로그래밍 수업에서 이어서 다듬었습니다."
+  ],
+  "links": [
+   [
+    "코드",
+    "https://github.com/jun-yoonsung/portfolio/tree/main/code/twitter-reloaded"
+   ]
+  ]
+ },
+ {
+  "id": "strike-detector",
+  "year": 2025,
+  "cat": "data",
+  "title": "AI 스트라이크 판정",
+  "when": "2025년 5월",
+  "tech": [
+   "Python",
+   "TensorFlow",
+   "CNN"
+  ],
+  "sum": "타격 장면 이미지를 보고 스트라이크와 볼을 구분하는 CNN 분류기.",
+  "body": [
+   "AI Hub의 야구 주요 규칙 판정 영상 데이터를 사용했습니다. JSON 라벨을 CSV로 바꾸고, 이미지 3,000장을 뽑아 224×224 크기로 맞춘 뒤 CNN을 학습시켰습니다.",
+   "전처리, 학습, 평가, 예측, 시각화를 각각 스크립트로 나눴습니다."
+  ],
+  "facts": [
+   [
+    "약 87%",
+    "검증 정확도 (프로젝트 README 기준)"
+   ]
+  ],
+  "links": [
+   [
+    "코드",
+    "https://github.com/jun-yoonsung/portfolio/tree/main/code/strike-detector"
+   ]
+  ]
+ },
+ {
+  "id": "kbo-forecast",
+  "year": 2025,
+  "cat": "data",
+  "title": "KBO 타자 성적 예측",
+  "when": "2025년 6월 · 딥러닝 기말 개인 프로젝트",
+  "tech": [
+   "Python",
+   "scikit-learn",
+   "XGBoost",
+   "LightGBM"
+  ],
+  "sum": "2018~2024년 타자 기록으로 다음 시즌 성적을 예측하고 모델 6개를 비교.",
+  "body": [
+   "처음에는 영상으로 스트라이크를 판정하는 시스템을 구상했지만, 데이터를 구하기 어려워 기록 기반 예측으로 방향을 바꿨습니다.",
+   "선형 회귀, 랜덤 포레스트, 그래디언트 부스팅, SVR, XGBoost, LightGBM을 같은 조건에서 비교했습니다. 가장 단순한 선형 회귀의 평균 오차가 가장 작았습니다."
+  ],
+  "facts": [
+   [
+    "6개",
+    "비교한 모델"
+   ],
+   [
+    "20.25",
+    "선형 회귀 평균 RMSE (가장 낮음)"
+   ],
+   [
+    "0.425",
+    "선형 회귀 평균 R²"
+   ]
+  ],
+  "imgs": [
+   [
+    "kbo-forecast-1",
+    "타격 지표 간 상관관계"
+   ],
+   [
+    "kbo-forecast-2",
+    "그래디언트 부스팅의 변수 중요도"
+   ]
+  ],
+  "nb": true
+ },
+ {
+  "id": "study-sns",
+  "year": 2025,
+  "cat": "web",
+  "title": "My Study SNS",
+  "when": "2025년 2학기 · 캡스톤디자인 팀 프로젝트",
+  "tech": [
+   "Next.js",
+   "TypeScript",
+   "Tailwind CSS"
+  ],
+  "sum": "질문, 토론, 스터디 노트를 나누는 학습용 SNS. UI/UX를 맡았습니다.",
+  "body": [
+   "과목별 게시판에 질문과 노트를 올리고, 정확성·명료성·깊이 세 기준으로 서로의 글을 평가하는 서비스입니다. 팀에서 UI/UX를 맡았습니다.",
+   "채택되거나 평가가 좋은 글은 지식카드로 모아 보여 줍니다. 데이터는 서버 없이 화면 안의 예시 데이터로 동작하는 프로토타입입니다."
+  ],
+  "imgs": [
+   [
+    "study-sns",
+    "홈 화면: 지식카드, 주제 필터, 최신 글 (예시 데이터)"
+   ]
+  ],
+  "links": [
+   [
+    "코드",
+    "https://github.com/jun-yoonsung/portfolio/tree/main/code/my-study-sns"
+   ]
+  ]
+ },
+ {
+  "id": "transit-db",
+  "year": 2025,
+  "cat": "web",
+  "title": "대중교통 노선·일정 관리 DB",
+  "when": "2025년 12월 · 데이터베이스 기말과제",
+  "tech": [
+   "PostgreSQL",
+   "SQL"
+  ],
+  "sum": "노선, 운행, 예매를 다루는 관계형 데이터베이스 설계.",
+  "body": [
+   "정류장, 노선, 차량, 운행, 승객, 승차권을 테이블로 나누고 제약 조건을 걸었습니다.",
+   "예매와 취소는 프로시저로, 이용객 수와 지연 시간 계산은 함수로, 운행 시간표와 노선 경로는 뷰로 만들었습니다."
+  ],
+  "links": [
+   [
+    "코드",
+    "https://github.com/jun-yoonsung/portfolio/tree/main/code/transit-db"
+   ]
+  ]
+ },
+ {
+  "id": "rulebook-chatbot",
+  "year": 2025,
+  "cat": "data",
+  "title": "야구 룰북 RAG 챗봇",
+  "when": "2025년 12월 · 자연어처리 기말 프로젝트",
+  "tech": [
+   "Python",
+   "BM25",
+   "FAISS",
+   "OpenAI API"
+  ],
+  "sum": "MLB 규정 PDF를 근거로 한국어 질문에 답하는 하이브리드 검색 챗봇.",
+  "body": [
+   "분량이 많고 표현이 어려운 야구 규정에서 필요한 규칙을 빨리 찾기 위해 만들었습니다. 키워드 검색(BM25)과 의미 검색(FAISS)을 함께 쓰고, 한국어 질문으로 영어 규정을 찾습니다.",
+   "PDF 인식과 검색 연결까지는 동작했지만, 질문의 표현이나 문서 구조에 따라 답을 찾지 못하는 경우가 있었습니다. 전처리와 검색 최적화가 왜 필요한지 배운 프로젝트입니다."
+  ],
+  "nb": true
+ },
+ {
+  "id": "batting-pose",
+  "year": 2025,
+  "cat": "data",
+  "title": "타격 폼 분석·자동 코칭",
+  "when": "2025년 12월 · 컴퓨터 비전 기말 프로젝트",
+  "tech": [
+   "Python",
+   "YOLOv8-pose",
+   "OpenCV"
+  ],
+  "sum": "스마트폰 영상에서 관절을 추적해 타격 자세를 수치로 보여 주는 시스템.",
+  "body": [
+   "고가의 추적 장비가 없는 아마추어도 자기 폼을 객관적으로 볼 수 있게 하는 것이 목표였습니다. 타자 키포인트 데이터로 YOLOv8-pose를 학습시키고, 팔꿈치 각도와 레그 킥 높이로 스윙 단계를 나눴습니다.",
+   "이후 체크스윙 판별로 확장했습니다. MLB Statcast의 배트 속도로 라벨을 만들고, 영상 모델 VideoMAE를 맥북에서 학습시키는 과정까지 구성했습니다."
+  ],
+  "nb": true
+ },
+ {
+  "id": "mirro",
+  "year": 2026,
+  "cat": "data",
+  "title": "MIRRO AI 면접 코칭",
+  "when": "2026년 1학기 · 4인 팀 프로젝트",
+  "tech": [
+   "FastAPI",
+   "SQLite",
+   "MediaPipe",
+   "Whisper",
+   "Chart.js"
+  ],
+  "sum": "면접 영상의 시선, 목소리, 답변 내용을 함께 분석해 피드백하는 웹 서비스.",
+  "body": [
+   "영상(시선, 표정, 자세), 음성(속도, 억양, 멈춤), 답변 내용(의미 유사도)을 각각 분석한 뒤 하나의 결과 화면으로 합칩니다.",
+   "나눠 작업한 분석 모듈의 코드를 병합하고, Apple M1 환경에서 생긴 mediapipe와 DeepFace의 버전 충돌을 해결했습니다. 팀 프로젝트라 코드는 공개하지 않습니다."
+  ]
+ },
+ {
+  "id": "kbo-crawler",
+  "year": 2026,
+  "cat": "data",
+  "title": "KBO 기록 크롤러",
+  "when": "2026년 5월",
+  "tech": [
+   "Python",
+   "requests",
+   "BeautifulSoup",
+   "pandas"
+  ],
+  "sum": "KBO 공식 홈페이지의 타자, 투수, 수비 기록을 CSV로 모으는 수집 코드.",
+  "body": [
+   "2015~2024년 시즌을 기본 범위로, 연도별 기록 표를 읽어 하나로 합친 뒤 CSV로 저장합니다. 사이트에 부담을 주지 않도록 요청 사이에 간격을 두었습니다.",
+   "기록 수집은 이후 KBO 리그 종합 대시보드에서도 다뤘습니다."
+  ],
+  "nb": true
+ },
+ {
+  "id": "kbo-visualization",
+  "year": 2026,
+  "cat": "data",
+  "title": "KBO 타자 데이터 시각화",
+  "when": "2026년 6월 · 데이터 처리 및 시각화 기말 프로젝트",
+  "tech": [
+   "Python",
+   "pandas",
+   "seaborn",
+   "Plotly"
+  ],
+  "sum": "7시즌 타자 기록 1,811행을 스카우팅 관점에서 분석.",
+  "body": [
+   "타율만으로 선수를 보는 한계를 넘기 위해 OPS, 순장타율, 볼넷 비율, 삼진 비율을 함께 봤습니다.",
+   "리그 흐름, 구단별 전력, 타자 유형을 14종 이상의 차트로 정리하고, 조건 검색으로 2024년 가성비 타자 20명을 추렸습니다."
+  ],
+  "facts": [
+   [
+    "1,811행",
+    "2018~2024 타자 기록"
+   ],
+   [
+    "14종+",
+    "시각화"
+   ],
+   [
+    "20명",
+    "조건에 맞는 2024년 타자"
+   ]
+  ],
+  "imgs": [
+   [
+    "kbo-visualization-1",
+    "OPS와 순장타율로 본 타자 유형"
+   ],
+   [
+    "kbo-visualization-2",
+    "연도별 리그 타격 지표"
+   ],
+   [
+    "kbo-visualization-3",
+    "구단별 연도별 평균 OPS"
+   ]
+  ],
+  "nb": true
+ },
+ {
+  "id": "housing-migration",
+  "year": 2026,
+  "cat": "data",
+  "title": "인구이동과 아파트 가격 분석",
+  "when": "2026년 6월 · 빅데이터분석 기말 프로젝트",
+  "tech": [
+   "Python",
+   "scikit-learn",
+   "Prophet",
+   "SARIMAX",
+   "SHAP"
+  ],
+  "sum": "156개 시군구의 14년치 자료로 ‘사람이 몰리면 집값이 오른다’를 검증.",
+  "body": [
+   "한국부동산원의 아파트 매매가격과 KOSIS의 순이동인구를 시군구·월 단위로 합쳐 약 27,000행을 분석했습니다. 가설 검정, 분류, 군집, 시계열 예측, 인과 검정을 차례로 적용했습니다.",
+   "인구 유입 지역과 유출 지역의 가격 차이는 뚜렷했지만, 인구이동이 가격을 움직였다는 증거는 약했습니다. 같은 모델도 시간 순서를 지켜 검증하면 F1이 0.82에서 0.58로 떨어져, 검증 방법의 중요성을 확인했습니다."
+  ],
+  "facts": [
+   [
+    "약 27,000행",
+    "156개 시군구, 2012~2026"
+   ],
+   [
+    "0.82 → 0.58",
+    "시간 순서를 지킨 검증의 F1 변화"
+   ],
+   [
+    "9.88%",
+    "Prophet 예측 오차 (MAPE)"
+   ]
+  ],
+  "imgs": [
+   [
+    "housing-migration-1",
+    "강남구 가격 24개월 예측 비교"
+   ],
+   [
+    "housing-migration-3",
+    "검증 방법에 따른 F1 차이"
+   ],
+   [
+    "housing-migration-2",
+    "분류 모델 성능 비교"
+   ]
+  ],
+  "nb": true
+ },
+ {
+  "id": "messenger-automation",
+  "year": 2026,
+  "cat": "web",
+  "title": "메신저 업무 자동화",
+  "when": "2026년 7~8월",
+  "tech": [
+   "Google Apps Script",
+   "Slack API",
+   "Gemini API"
+  ],
+  "sum": "공지 확인 현황 집계와 생일 알림을 자동으로 처리하는 메신저 봇.",
+  "body": [
+   "공지 확인은 팀별로 몇 명이 읽었는지 메시지 안에서 바로 보여 줍니다. 두 번 눌러도 한 번만 세고, 어느 버튼을 눌러도 실제 소속 팀으로 집계합니다. 메신저의 3초 응답 제한은 요청을 대기열에 쌓아 처리하는 방식으로 풀었습니다.",
+   "생일 알림은 영업일 아침마다 실행되고, 주말과 연휴의 생일은 직전 영업일에 묶어 미리 보냅니다. 축하 문구는 AI가 만들고, 실패하면 준비된 문구로 대신합니다.",
+   "공개용 데모는 핵심 규칙만 브라우저에서 다시 구현했습니다. 사람, 팀, 공지는 모두 가상입니다."
+  ],
+  "imgs": [
+   [
+    "messenger",
+    "공지 확인 버튼 (가상 데이터)"
+   ]
+  ],
+  "links": [
+   [
+    "데모 열기",
+    "../demos/messenger/index.html"
+   ]
+  ]
+ },
+ {
+  "id": "work-tools",
+  "year": 2026,
+  "cat": "web",
+  "title": "업무 관리 대시보드",
+  "when": "2026년 8월",
+  "tech": [
+   "React",
+   "Vite",
+   "Tailwind CSS",
+   "Express",
+   "Chart.js"
+  ],
+  "sum": "참여율 관리와 자산 관리, 두 가지 업무 도구의 공개용 데모.",
+  "body": [
+   "참여율 관리는 사람별·과제별 배정을 월 단위로 보여 주고, 합계가 100%를 넘거나 기준에 못 미치는 항목을 자동으로 찾아 줍니다. CSV로 한꺼번에 올리고 내려받을 수도 있습니다.",
+   "자산 관리는 지급 자산과 재고 장비를 등록하고 종류와 상태별로 집계합니다.",
+   "공개용으로 다시 구성해 서버 없이 동작합니다. 이름, 과제, 기관, 금액은 모두 가상이며, 바꾼 내용은 새로고침하면 처음으로 돌아갑니다."
+  ],
+  "imgs": [
+   [
+    "participation",
+    "참여율 관리 (가상 데이터)"
+   ],
+   [
+    "asset",
+    "자산 관리 (가상 데이터)"
+   ]
+  ],
+  "links": [
+   [
+    "참여율 관리 데모",
+    "../demos/participation/index.html"
+   ],
+   [
+    "자산 관리 데모",
+    "../demos/assets/index.html"
+   ]
+  ]
+ },
+ {
+  "id": "sports-platform",
+  "year": 2026,
+  "cat": "data",
+  "title": "멀티 스포츠 데이터 플랫폼",
+  "when": "2026년 9월 · 진행 중",
+  "tech": [
+   "Python",
+   "PostgreSQL",
+   "Celery",
+   "Docker"
+  ],
+  "sum": "여러 종목의 공개 기록을 매일 모으는 데이터 수집 플랫폼.",
+  "body": [
+   "새 종목은 수집 플러그인과 설정 파일만 더하면 동작하도록 설계했습니다.",
+   "종목에 묶이지 않는 데이터 모델과 DB 스키마, KBO 수집기까지 만들었습니다. 다른 종목 수집기와 화면은 아직 만들지 않았습니다."
+  ],
+  "links": [
+   [
+    "코드",
+    "https://github.com/jun-yoonsung/data_analystics"
+   ]
+  ]
+ },
+ {
+  "id": "kbo-dashboard",
+  "year": 2026,
+  "cat": "data",
+  "title": "KBO 리그 종합 대시보드",
+  "when": "2026년 8~10월 · 개인",
+  "tech": [
+   "Python",
+   "Streamlit",
+   "SQLite",
+   "Plotly"
+  ],
+  "sum": "1982년부터 지금까지의 KBO 기록을 직접 모아 만든 대시보드.",
+  "body": [
+   "공식 기록을 수집해 팀 순위, 선수 기록, 상대 전적을 보여 주고 매일 자동으로 갱신합니다.",
+   "WAR, wRC+, FIP 같은 세이버메트릭스는 공식 기본 기록으로 직접 계산했습니다. 산점도, 분포, 시대 보정 비교를 할 수 있는 분석실도 있습니다.",
+   "한동안 접속이 없으면 서버가 쉬기 때문에 첫 화면이 뜨는 데 시간이 걸릴 수 있습니다."
+  ],
+  "links": [
+   [
+    "사이트 열기",
+    "https://kbo-dashboard-sample.streamlit.app/"
+   ],
+   [
+    "코드",
+    "https://github.com/jun-yoonsung/kbo-dashboard"
+   ]
+  ]
+ },
+ {
+  "id": "rbi-regression",
+  "year": 2026,
+  "cat": "data",
+  "title": "타점 예측 모델 비교",
+  "when": "2026년 11월 · 스포츠데이터분석 과정",
+  "tech": [
+   "Python",
+   "scikit-learn",
+   "XGBoost",
+   "CatBoost"
+  ],
+  "sum": "타점을 예측하는 회귀 모델 20여 개를 같은 조건에서 비교.",
+  "body": [
+   "안타 종류, 홈런, 볼넷, 삼진 등 8개 변수로 타점을 예측했습니다. 5겹 교차검증 안에서만 전처리를 학습시켜 데이터 누수를 막았습니다.",
+   "복잡한 모델도 단순한 선형 모델을 뚜렷이 넘지 못했습니다. 1루타와 홈런이 예측에 가장 크게 기여했습니다."
+  ],
+  "facts": [
+   [
+    "0.837",
+    "테스트 R² (LassoLars)"
+   ],
+   [
+    "4.66타점",
+    "테스트 평균 오차"
+   ]
+  ],
+  "imgs": [
+   [
+    "rbi-regression-2",
+    "모델별 교차검증 결과"
+   ],
+   [
+    "rbi-regression-1",
+    "예측값과 잔차 진단"
+   ]
+  ],
+  "nb": true
+ },
+ {
+  "id": "baseball-lab",
+  "year": 2026,
+  "cat": "data",
+  "title": "야구 분석 랩",
+  "when": "2026년 11월 · 스포츠데이터분석 과정 최종 결과물",
+  "tech": [
+   "React",
+   "Tailwind CSS",
+   "Firebase",
+   "GitHub Actions"
+  ],
+  "sum": "보고 싶은 지표만 고르면 계산과 보고서까지 만들어 주는 야구 분석 사이트.",
+  "body": [
+   "야구 데이터는 많지만 직접 분석하기는 어렵다는 문제에서 출발했습니다. KBO 2026 정규시즌 720경기 기록으로 선수 순위, 비교, 역대 기록, 지표 설명을 제공합니다.",
+   "선수를 기록이 비슷한 유형끼리 자동으로 묶고, 결과는 PDF로 저장할 수 있습니다."
+  ],
+  "facts": [
+   [
+    "720경기",
+    "KBO 2026 정규시즌"
+   ]
+  ],
+  "imgs": [
+   [
+    "baseball-lab",
+    "첫 화면"
+   ],
+   [
+    "baseball-lab-rank",
+    "선수 순위와 자동 유형 분류"
+   ]
+  ],
+  "links": [
+   [
+    "사이트 열기",
+    "https://jun-yoonsung.github.io/11-14-9th/baseball-lab/"
+   ],
+   [
+    "코드",
+    "https://github.com/jun-yoonsung/11-14-9th"
+   ]
+  ]
+ },
+ {
+  "id": "cook-interview",
+  "year": 2026,
+  "cat": "web",
+  "title": "조리실무사 면접 대비",
+  "when": "2026년 11월 · 개인",
+  "tech": [
+   "JavaScript",
+   "HTML/CSS",
+   "Claude API"
+  ],
+  "sum": "예상 질문 121개로 답변을 연습하고 AI 첨삭을 받는 학습 사이트.",
+  "body": [
+   "질문을 골라 답변을 쓰고, 첨삭 결과를 스크랩해 다시 볼 수 있습니다. AI가 새 질문을 만들어 묻는 모의 면접 기능도 있습니다.",
+   "API 키와 작성 내용은 사용자의 브라우저에만 저장됩니다."
+  ],
+  "facts": [
+   [
+    "121문항",
+    "예상 질문"
+   ]
+  ],
+  "imgs": [
+   [
+    "cook",
+    "연습 화면"
+   ]
+  ],
+  "links": [
+   [
+    "사이트 열기",
+    "https://jun-yoonsung.github.io/cook-interview-prep/"
+   ],
+   [
+    "코드",
+    "https://github.com/jun-yoonsung/cook-interview-prep"
+   ]
+  ]
+ },
+ {
+  "id": "clinical-exam",
+  "year": 2026,
+  "cat": "web",
+  "title": "임상병리사 모의시험",
+  "when": "2026년 12월 · 개인",
+  "tech": [
+   "React",
+   "TypeScript",
+   "Vite"
+  ],
+  "sum": "10개 과목 270여 문제를 무작위로 풀고 오답을 확인하는 웹앱.",
+  "body": [
+   "과목과 문항 수를 고르면 문제가 무작위로 나오고, 풀이가 끝나면 해설과 오답을 확인할 수 있습니다.",
+   "단위 테스트를 작성했고, 코드를 올리면 GitHub Actions로 자동 배포됩니다."
+  ],
+  "facts": [
+   [
+    "270여 개",
+    "직접 구성한 문제"
+   ]
+  ],
+  "imgs": [
+   [
+    "exam",
+    "과목과 문항 수 선택"
+   ]
+  ],
+  "links": [
+   [
+    "사이트 열기",
+    "https://jun-yoonsung.github.io/korea-exam-clinical-lab/"
+   ],
+   [
+    "코드",
+    "https://github.com/jun-yoonsung/korea-exam-clinical-lab"
+   ]
+  ]
+ },
+ {
+  "id": "daily-projects",
+  "year": 2026,
+  "cat": "web",
+  "title": "daily-projects",
+  "when": "2026년 11월부터 · 진행 중",
+  "tech": [
+   "Python",
+   "JavaScript",
+   "Node.js"
+  ],
+  "sum": "AI 자동화로 매일 하나씩 쌓는 미니 프로젝트 모음.",
+  "body": [
+   "예약 작업으로 AI가 매일 작은 프로젝트를 만들거나 이어서 개발하고, 기록을 남기도록 구성했습니다. 요구사항, 인수 기준, 사용 흐름을 함께 문서로 남깁니다.",
+   "미니 Git, 정규식 엔진, 경로 탐색 시각화, 야구 득점 기대값 분석기 등이 있습니다."
+  ],
+  "facts": [
+   [
+    "24개",
+    "2026년 12월 21일 기준"
+   ]
+  ],
+  "imgs": [
+   [
+    "daily",
+    "프로젝트 갤러리"
+   ]
+  ],
+  "links": [
+   [
+    "갤러리 열기",
+    "https://jun-yoonsung.github.io/daily-projects/"
+   ],
+   [
+    "코드",
+    "https://github.com/jun-yoonsung/daily-projects"
+   ]
+  ]
+ }
 ]
