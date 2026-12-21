@@ -3,6 +3,9 @@ import json, html, pathlib
 R = pathlib.Path(__file__).parent
 P = json.loads((R / "projects.json").read_text(encoding="utf-8"))
 e = html.escape
+DAILY = json.loads((R / "daily.json").read_text(encoding="utf-8")) if (R / "daily.json").exists() else []
+if DAILY:
+    next(p for p in P if p["id"] == "daily-projects")["facts"] = [[f"{len(DAILY)}개", f"{DAILY[0]['date'].replace('-', '.')} 기준"]]
 YEARS = sorted({p["year"] for p in P}, reverse=True)
 FEATURED = ["baseball-lab", "kbo-visualization", "housing-migration"]
 STUDY = {
@@ -24,6 +27,12 @@ def page(title, desc, body, root=""):
 <footer><div class="wrap">전윤성 · <a href="mailto:junyoon37@gmail.com">junyoon37@gmail.com</a> · <a href="https://github.com/jun-yoonsung">GitHub</a></div></footer>
 </body></html>"""
 
+def daily_list(items, detail=False):
+    return '<ul class="daily">' + "".join(
+        f'<li><time datetime="{d["date"]}">{d["date"].replace("-", ".")}</time><div><a href="{e(d["url"])}">{e(d["name"])}</a>'
+        + (f'<p>{e(d["detail"])}</p>' if detail and d["detail"] else "") + f'</div><span>{"웹에서 열기" if d["web"] else "코드 보기"}</span></li>'
+        for d in items) + "</ul>"
+
 def tech(p): return '<p class="tech">' + e(", ".join(p["tech"])) + "</p>"
 def n(y, c=None): return sum(p["year"] == y and (c is None or p["cat"] == c) for p in P)
 
@@ -40,12 +49,13 @@ for y in YEARS:
     study = "".join(f"<li>{e(s)}</li>" if isinstance(s, str) else f'<li><a href="{s[1]}">{e(s[0])}</a></li>' for s in STUDY.get(y, []))
     years += f"""<section class="year" id="y{y}"><h2>{y}</h2><div><ul class="list">{items}</ul><details><summary>{y}년에 공부한 내용</summary><ul>{study}</ul></details></div></section>"""
 skills = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in SKILLS)
+recent = f'''<section><div class="bar"><h2 class="h">최근 만든 미니 프로젝트</h2><a href="projects/daily-projects.html">전체 {len(DAILY)}개 보기</a></div>{daily_list(DAILY[:5])}</section>''' if DAILY else ""
 index = f"""<header class="hero"><div class="wrap"><div><h1>전윤성</h1>
 <p class="lead">야구 기록을 모으고 분석해서, 누구나 쓸 수 있는 웹으로 만듭니다.</p>
 <p class="bio">세명대학교 AI소프트웨어 전공 졸업 예정 · 신구대학교 IT소프트웨어 졸업<br>로이드케이 인턴 (2026년 7월 ~ 2026년 8월)</p>
 <p class="links"><a href="mailto:junyoon37@gmail.com">이메일</a><a href="https://github.com/jun-yoonsung">GitHub</a></p></div>{board}</div></header>
 <main class="wrap"><section><h2 class="h">대표 프로젝트</h2><div class="feats">{feat}</div></section>
-<section><div class="bar"><h2 class="h">연도별 프로젝트</h2><div class="filter" role="group" aria-label="분야 선택"><button aria-pressed="true" data-f="all">전체</button><button aria-pressed="false" data-f="data">데이터·AI</button><button aria-pressed="false" data-f="web">웹·앱</button></div></div>{years}</section>
+{recent}<section><div class="bar"><h2 class="h">연도별 프로젝트</h2><div class="filter" role="group" aria-label="분야 선택"><button aria-pressed="true" data-f="all">전체</button><button aria-pressed="false" data-f="data">데이터·AI</button><button aria-pressed="false" data-f="web">웹·앱</button></div></div>{years}</section>
 <section><h2 class="h">사용 기술</h2><dl class="skills">{skills}</dl><p class="note">개발에는 AI 코딩 도구를 적극적으로 활용합니다.</p></section></main>
 <script>document.querySelectorAll('.filter button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.list>li').forEach(l=>l.hidden=b.dataset.f!=='all'&&l.dataset.cat!==b.dataset.f);document.querySelectorAll('.year').forEach(y=>y.hidden=!y.querySelector('.list>li:not([hidden])'))}})</script>"""
 (R / "index.html").write_text(page("전윤성 포트폴리오", "야구 데이터 분석과 웹 개발 프로젝트를 연도별로 정리했습니다.", index), encoding="utf-8")
@@ -56,11 +66,12 @@ for i, p in enumerate(P):
     if p.get("nb"): links.append(("코드와 실행 결과 보기", f"../notebooks/{p['id']}.html"))
     facts = "".join(f"<div><dt>{e(b)}</dt><dd>{e(a)}</dd></div>" for a, b in p.get("facts", []))
     figs = "".join(f'<figure><img loading="lazy" src="../img/{a}.jpg" alt="{e(c)}"><figcaption>{e(c)}</figcaption></figure>' for a, c in p.get("imgs", []))
+    full = f'<h2 class="h sub">전체 목록</h2>{daily_list(DAILY, True)}' if p["id"] == "daily-projects" and DAILY else ""
     prev = P[i - 1] if i else None; nxt = P[i + 1] if i + 1 < len(P) else None
     nav = "".join(f'<a href="{q["id"]}.html">{t}: {e(q["title"])}</a>' for t, q in (("이전", prev), ("다음", nxt)) if q)
     body = f"""<nav class="top"><div class="wrap"><a href="../index.html#y{p['year']}">전윤성 포트폴리오 · {p['year']}</a></div></nav>
 <main class="wrap doc"><h1>{e(p['title'])}</h1><p class="when">{e(p['when'])}</p>{tech(p)}
 <p class="links dark">{''.join(f'<a href="{b}">{e(a)}</a>' for a, b in links)}</p>
-{''.join(f'<p>{e(x)}</p>' for x in p['body'])}{f'<dl class="facts">{facts}</dl>' if facts else ''}{figs}<nav class="pn">{nav}</nav></main>"""
+{''.join(f'<p>{e(x)}</p>' for x in p['body'])}{f'<dl class="facts">{facts}</dl>' if facts else ''}{figs}{full}<nav class="pn">{nav}</nav></main>"""
     (R / "projects" / f"{p['id']}.html").write_text(page(p["title"] + " · 전윤성", p["sum"], body, "../"), encoding="utf-8")
 print(len(P), "projects")
