@@ -1,13 +1,5 @@
 [
  {
-  "date": "2026-12-22",
-  "name": "전력 믹스 비교기",
-  "detail": "214개 나라의 발전원 9종 비중·탄소 집약도·1인당 발전량을 국가 프로필(1985–2025 추이·5/10/20년 변화 요약)·최대 4곳 비교(쉼표로 여러 곳 추가)·지표별 순위로 보고 인용 문구·CSV·공유 주소로 가져가는 웹 서비스 (실제 데이터: Ember·Energy Institute via Our World in Data energy-data, CC BY 4.0)",
-  "status": "완료",
-  "web": true,
-  "url": "https://jun-yoonsung.github.io/daily-projects/2026-12-22_electricity-mix-compare/"
- },
- {
   "date": "2026-12-21",
   "name": "유클리드 리듬 머신",
   "detail": "타격을 칸에 가장 고르게 나누는 Bjorklund 알고리즘 드럼 머신, 칸 수가 다른 트랙 6개까지 겹치는 동심원 시각화, 직접 고치기·고른 정도, 스윙, 코드 합성 음색 8종, 이음매 없는 WAV 저장·공유 주소 (HTML/JS 웹사이트)",
