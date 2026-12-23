@@ -1,0 +1,59 @@
+name: daily-projects 자동 반영
+
+# daily-projects 저장소의 프로젝트 목록을 30분마다 읽어 포트폴리오에 반영합니다.
+# 바뀐 것이 없으면 아무것도 커밋하지 않습니다. Actions 탭에서 직접 실행할 수도 있습니다.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-daily
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 포트폴리오 가져오기
+        uses: actions/checkout@v4
+
+      - name: daily-projects 가져오기
+        uses: actions/checkout@v4
+        with:
+          repository: jun-yoonsung/daily-projects
+          path: _daily-projects
+          fetch-depth: 1
+
+      - name: 목록 반영
+        run: python3 sync_daily.py "$GITHUB_WORKSPACE/_daily-projects"
+
+      - name: 바뀐 내용 커밋·push
+        id: push
+        run: |
+          git add daily.json index.html projects/daily-projects.html
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          latest=$(python3 -c "import json;d=json.load(open('daily.json'));print(d[-1]['date'],d[-1]['name'])")
+          git -c user.name="jun-yoonsung" \
+              -c user.email="156744123+jun-yoonsung@users.noreply.github.com" \
+              commit -m "daily: ${latest} 반영 (자동)"
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            git pull --rebase origin main
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: 사이트 다시 배포 요청
+        if: steps.push.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
