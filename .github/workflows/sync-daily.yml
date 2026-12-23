@@ -41,7 +41,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          latest=$(python3 -c "import json;d=json.load(open('daily.json'));print(d[-1]['date'],d[-1]['name'])")
+          latest=$(python3 -c "import json;d=json.load(open('daily.json'));print(d[0]['date'],d[0]['name'])")
           git -c user.name="jun-yoonsung" \
               -c user.email="156744123+jun-yoonsung@users.noreply.github.com" \
               commit -m "daily: ${latest} 반영 (자동)"
