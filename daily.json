@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-24",
+  "name": "A매치 맞대결 분석기",
+  "detail": "두 나라를 고르면 1872–2026년 실제 국가대표 경기 50,093건으로 역대 전적(공식/친선·연도 필터, 승부차기)·두 팀 Elo 추이·장소별 승/무/패 확률(2018년 이후 시간 순 검증 정답률 60.6%)을 보고, 팀 프로필·Elo 순위표·요약 문구·CSV·공유 주소를 제공하는 웹 서비스 (실제 데이터: martj42/international_results, CC0)",
+  "status": "진행 중",
+  "web": true,
+  "url": "https://jun-yoonsung.github.io/daily-projects/2026-12-24_international-football-h2h/"
+ },
+ {
   "date": "2026-12-22",
   "name": "전력 믹스 비교기",
   "detail": "214개 나라의 발전원 9종 비중·탄소 집약도·1인당 발전량을 국가 프로필(1985–2025 추이·5/10/20년 변화 요약)·최대 4곳 비교(쉼표로 여러 곳 추가)·지표별 순위로 보고 인용 문구·CSV·공유 주소로 가져가는 웹 서비스 (실제 데이터: Ember·Energy Institute via Our World in Data energy-data, CC BY 4.0)",
