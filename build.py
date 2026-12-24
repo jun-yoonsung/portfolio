@@ -25,10 +25,12 @@ def page(title, desc, body, root=""):
 <link rel="stylesheet" href="{root}assets/style.css"></head><body>
 {body}
 <footer><div class="wrap">전윤성 · <a href="mailto:junyoon37@gmail.com">junyoon37@gmail.com</a> · <a href="https://github.com/jun-yoonsung">GitHub</a></div></footer>
+<script src="{root}assets/daily-live.js" defer></script>
 </body></html>"""
 
-def daily_list(items, detail=False):
-    return '<ul class="daily">' + "".join(
+def daily_list(items, detail=False, limit=0):
+    attrs = f' data-live data-total="{len(DAILY)}"' + (f' data-limit="{limit}"' if limit else "") + (' data-detail="1"' if detail else "")
+    return f'<ul class="daily"{attrs}>' + "".join(
         f'<li><time datetime="{d["date"]}">{d["date"].replace("-", ".")}</time><div><a href="{e(d["url"])}">{e(d["name"])}</a>{"" if d["status"].startswith("완료") else " <em>개발 중</em>"}'
         + (f'<p>{e(d["detail"])}</p>' if detail and d["detail"] else "") + f'</div><span>{"웹에서 열기" if d["web"] else "코드 보기"}</span></li>'
         for d in items) + "</ul>"
@@ -49,7 +51,7 @@ for y in YEARS:
     study = "".join(f"<li>{e(s)}</li>" if isinstance(s, str) else f'<li><a href="{s[1]}">{e(s[0])}</a></li>' for s in STUDY.get(y, []))
     years += f"""<section class="year" id="y{y}"><h2>{y}</h2><div><ul class="list">{items}</ul><details><summary>{y}년에 공부한 내용</summary><ul>{study}</ul></details></div></section>"""
 skills = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in SKILLS)
-recent = f'''<section><div class="bar"><h2 class="h">최근 만든 미니 프로젝트</h2><a href="projects/daily-projects.html">전체 {len(DAILY)}개 보기</a></div>{daily_list(DAILY[:5])}</section>''' if DAILY else ""
+recent = f'''<section><div class="bar"><h2 class="h">최근 만든 미니 프로젝트</h2><a href="projects/daily-projects.html" data-daily-count>전체 {len(DAILY)}개 보기</a></div>{daily_list(DAILY[:5], limit=5)}</section>''' if DAILY else ""
 index = f"""<header class="hero"><div class="wrap"><div><h1>전윤성</h1>
 <p class="lead">야구 기록을 모으고 분석해서, 누구나 쓸 수 있는 웹으로 만듭니다.</p>
 <p class="bio">세명대학교 AI소프트웨어 전공 졸업 예정 · 신구대학교 IT소프트웨어 졸업<br>로이드케이 인턴 (2026년 7월 ~ 2026년 8월)</p>
